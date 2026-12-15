@@ -11,4 +11,9 @@
    | 1 | `/example/path/ukb_imp_chr01_v3.bim` | `.bim` |
    | 1 | `/example/path/ukb_imp_chr01_v3.bed` | `.bed` |
 
-3. 
+Each chromosome must have exactly one entry of each type. The rows can appear in any order. Replace the example paths with the actual Mediaflux paths. Use integer chromosome numbers and fields without embedded commas.
+2. Check the module names, email address, `mediaflux_config`, `nextflow_config`, `staging_root`, and `results_dir` in the script. The example uses the Singularity profile with Apptainer and pins pgsc_calc to `v2.2.0`.
+3. Confirm that `--target_build GRCh37` matches the genotype files. Set `sampleset_name` and `--pgs_id` for your analysis. The script currently uses `UKB` and `PGS000004`.
+
+# Submit and monitor
+It is recommended to set working directory under data directory ("/data/gpfs/projects/your_project")
