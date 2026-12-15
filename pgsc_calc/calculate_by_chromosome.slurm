@@ -20,7 +20,7 @@
 #SBATCH --mem=100G
 
 ## Choose a name for the Slurm log file.
-#SBATCH --output=try_run_%A_%a.out
+#SBATCH --output=jobname_%A_%a.out
 
 # Load required software modules
 module load Anaconda3/2024.02-1
@@ -40,9 +40,9 @@ log() {
 manifest="$SLURM_SUBMIT_DIR/chromosome_manifest.csv"
 
 # Replace these paths with your own.
-staging_root="/data/gpfs/projects/punim2401/try_run/temp_data"
-mediaflux_config="/home/mud1/mflux.cfg"
-nextflow_config="/home/mud1/plink/pgsc_calc/my_custom.config" 
+staging_root="/data/gpfs/projects/temp_data_folder_path"
+mediaflux_config="/absolute_path/mflux.cfg"
+nextflow_config="/absolute_path/my_custom.config" 
 
 # Select exactly one .fam, .bim, and .bed path for this chromosome.
 log "Starting input preparation. Reading $manifest"
@@ -114,7 +114,7 @@ printf 'sampleset,path_prefix,chrom,format\n%s,%s,%s,bfile\n' \
 ## 3. Run pgsc_calc
 
 # Keep the published results outside the temporary genotype directory.
-results_dir="/data/gpfs/projects/punim2401/try_run/chr${chrom_padded}_${SLURM_JOB_ID}"
+results_dir="/data/gpfs/projects/result_folder_path/chr${chrom_padded}_${SLURM_JOB_ID}"
 mkdir -p -- "$results_dir" || exit 1
 
 # Use a low overlap threshold for single-chromosome scoring.
