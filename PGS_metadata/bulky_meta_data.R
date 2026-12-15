@@ -102,8 +102,6 @@ extract_PGSID_by_trait <- function(trait_keywords, mode = c("any", "all")) {
 
 
 # function 3: extract_cohort_by_trait ------
-try_dat<-extract_sheet_from_bulkyMETADATA(default_sheet = "Score Development Samples")
-
 extract_cohort_by_PGSID<-function(PGSID,
                                   development_stage=NULL){
   SDS_dat<-extract_sheet_from_bulkyMETADATA(default_sheet = "Score Development Samples")
